@@ -1,0 +1,72 @@
+{
+  "name": "@atlas-pad/mermaid-flowchart-ops",
+  "version": "0.1.0",
+  "description": "Bidirectional Mermaid flowchart engine in TypeScript: parse with ELK layout, apply atomic node/edge operations, and write back lossless Mermaid source.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mermaid",
+    "flowchart",
+    "elk",
+    "diagram",
+    "ast",
+    "llm",
+    "ai-agent",
+    "typescript",
+    "atlaspad"
+  ],
+  "homepage": "https://atlaspad.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atlas-pad/mermaid-flowchart-ops.git"
+  },
+  "bugs": {
+    "url": "https://github.com/atlas-pad/mermaid-flowchart-ops/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@iconify/utils": "^3.1.7",
+    "elkjs": "^0.11.1",
+    "htmlparser2": "^12.0.0",
+    "mermaid": "^11.17.2",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "dompurify": "^3.0.0",
+    "jsdom": "^26.0.0"
+  },
+  "peerDependenciesMeta": {
+    "dompurify": {
+      "optional": true
+    },
+    "jsdom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "dompurify": "^3.4.17",
+    "esbuild": "0.28.2",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
