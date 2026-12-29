@@ -18,6 +18,18 @@ export function isDiagramIconPack(name: string): name is DiagramIconPackName {
   return ICON_PACK_SET.has(name);
 }
 
+type IconPackFallbackLoader = (
+  pack: DiagramIconPackName,
+) => Promise<IconifyJSON>;
+
+let nodeFallbackLoader: IconPackFallbackLoader | null = null;
+
+export function registerDiagramIconPackFallback(
+  loader: IconPackFallbackLoader | null,
+): void {
+  nodeFallbackLoader = loader;
+}
+
 const packCache = new Map<DiagramIconPackName, Promise<IconifyJSON>>();
 
 async function loadPackData(pack: DiagramIconPackName): Promise<IconifyJSON> {
@@ -34,7 +46,14 @@ async function loadPackData(pack: DiagramIconPackName): Promise<IconifyJSON> {
   )) as typeof import("node:module");
   const req = createRequire(import.meta.url);
   const pkgPath = `@iconify-json/${pack}/icons.json`;
-  return req(pkgPath) as IconifyJSON;
+  try {
+    return req(pkgPath) as IconifyJSON;
+  } catch (err) {
+    if (nodeFallbackLoader) {
+      return await nodeFallbackLoader(pack);
+    }
+    throw err;
+  }
 }
 
 function loadDiagramIconPack(pack: DiagramIconPackName): Promise<IconifyJSON> {
